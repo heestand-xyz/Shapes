@@ -61,23 +61,23 @@ public struct RoundedPie: Shape {
         let outerPaddingAngle: Angle = Angle(radians: Double(cornerRadius / (outerRadius - cornerRadius)))
         
         let outerLeadingCenter = CGPoint(
-            x: rect.center.x + cos(CGFloat(leadingAngle.radians + outerPaddingAngle.radians)) * outerPaddingRadius,
-            y: rect.center.y + sin(CGFloat(leadingAngle.radians + outerPaddingAngle.radians)) * outerPaddingRadius)
+            x: rect.center.x + CGFloat(cos(leadingAngle.radians + outerPaddingAngle.radians)) * outerPaddingRadius,
+            y: rect.center.y + CGFloat(sin(leadingAngle.radians + outerPaddingAngle.radians)) * outerPaddingRadius)
         let outerTrailingCenter = CGPoint(
-            x: rect.center.x + cos(CGFloat(trailingAngle.radians - outerPaddingAngle.radians)) * outerPaddingRadius,
-            y: rect.center.y + sin(CGFloat(trailingAngle.radians - outerPaddingAngle.radians)) * outerPaddingRadius)
+            x: rect.center.x + CGFloat(cos(trailingAngle.radians - outerPaddingAngle.radians)) * outerPaddingRadius,
+            y: rect.center.y + CGFloat(sin(trailingAngle.radians - outerPaddingAngle.radians)) * outerPaddingRadius)
         
         let innerLeadingSidePoint = CGPoint(
-            x: rect.center.x + cos(CGFloat(leadingAngle.radians)) * cornerRadius,
-            y: rect.center.y + sin(CGFloat(leadingAngle.radians)) * cornerRadius)
+            x: rect.center.x + CGFloat(cos(leadingAngle.radians)) * cornerRadius,
+            y: rect.center.y + CGFloat(sin(leadingAngle.radians)) * cornerRadius)
         
         let innerTrailingSidePoint = CGPoint(
-            x: rect.center.x + cos(CGFloat(trailingAngle.radians)) * cornerRadius,
-            y: rect.center.y + sin(CGFloat(trailingAngle.radians)) * cornerRadius)
+            x: rect.center.x + CGFloat(cos(trailingAngle.radians)) * cornerRadius,
+            y: rect.center.y + CGFloat(sin(trailingAngle.radians)) * cornerRadius)
         
         let innerTrailingSideExtraPoint = CGPoint(
-            x: rect.center.x + cos(CGFloat(trailingAngle.radians)) * (cornerRadius + 1),
-            y: rect.center.y + sin(CGFloat(trailingAngle.radians)) * (cornerRadius + 1))
+            x: rect.center.x + CGFloat(cos(trailingAngle.radians)) * (cornerRadius + 1),
+            y: rect.center.y + CGFloat(sin(trailingAngle.radians)) * (cornerRadius + 1))
         
         let circle = self.circle(innerLeadingSidePoint, innerTrailingSidePoint, innerTrailingSideExtraPoint)
 
